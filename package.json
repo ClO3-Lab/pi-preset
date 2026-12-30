@@ -1,0 +1,24 @@
+{
+  "name": "pi-preset",
+  "version": "0.1.0",
+  "private": true,
+  "description": "pi 会话级工作模式选择器扩展：给每个 pi 会话选一套工具、技能与提示词",
+  "license": "Apache-2.0",
+  "keywords": [
+    "pi-package"
+  ],
+  "type": "module",
+  "pi": {
+    "extensions": [
+      "./index.ts"
+    ],
+    "skills": [
+      "./skills"
+    ]
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test:red": "node --disable-warning=ExperimentalWarning scripts/run-tests.mjs tests/red",
+    "test": "node --disable-warning=ExperimentalWarning scripts/run-tests.mjs tests/red"
+  }
+}

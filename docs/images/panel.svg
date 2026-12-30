@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 408" width="680" height="408" role="img" aria-labelledby="pt pd">
+  <title id="pt">pi-preset 单层工作模式选择面板示意</title>
+  <desc id="pd">使用真实 ui/panel.ts 排版：标题工作模式；三行分别是 default 带 ● 当前 标记、zero（光标 → 所在行，简介清空全部工具与技能）、minimal（简介基础工具白名单，无技能）；底部快捷键为 ↑↓ 选择 Enter 应用 Esc 取消。</desc>
+  <rect x="1" y="1" width="678" height="406" rx="16" fill="#0d1117" stroke="#30363d" stroke-width="2"/>
+  <circle cx="28" cy="26" r="5" fill="#ff5f56"/>
+  <circle cx="46" cy="26" r="5" fill="#ffbd2e"/>
+  <circle cx="64" cy="26" r="5" fill="#27c93f"/>
+  <text x="86" y="31" font-family="'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="13" fill="#8b949e">pi 会话 · 输入 /preset 后回车打开</text>
+  <line x1="1" y1="46" x2="679" y2="46" stroke="#21262d" stroke-width="2"/>
+  <g font-family="Consolas, 'Courier New', 'Microsoft YaHei', monospace" font-size="16" xml:space="preserve">
+    <text x="32" y="80" font-weight="700" fill="#f0f6fc">工作模式</text>
+    <text x="32" y="116" fill="#c9d1d9">  default  ● 当前</text>
+    <text x="300" y="116" fill="#8b949e">保持 pi 原有配置</text>
+    <rect x="18" y="128" width="644" height="30" rx="6" fill="#1f6feb"/>
+    <text x="32" y="149" font-weight="700" fill="#ffffff">→ zero</text>
+    <text x="300" y="149" fill="#e0edff">清空全部工具与技能</text>
+    <text x="32" y="184" fill="#c9d1d9">  minimal</text>
+    <text x="300" y="184" fill="#8b949e">基础工具白名单，无技能</text>
+    <text x="32" y="224" font-size="14" fill="#8b949e">↑↓ 选择  Enter 应用  Esc 取消</text>
+  </g>
+  <g font-family="'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="15" fill="#e6edf3">
+    <circle cx="40" cy="272" r="12" fill="#58a6ff"/><text x="40" y="277" text-anchor="middle" font-weight="700" font-size="14" fill="#0d1117">1</text>
+    <text x="64" y="277">行首 → 是光标：↑↓ 移动，回车前还没改会话</text>
+    <circle cx="40" cy="314" r="12" fill="#3fb950"/><text x="40" y="319" text-anchor="middle" font-weight="700" font-size="14" fill="#0d1117">2</text>
+    <text x="64" y="319">● 当前：本会话此刻真正生效的模式</text>
+    <circle cx="40" cy="356" r="12" fill="#d29922"/><text x="40" y="361" text-anchor="middle" font-weight="700" font-size="14" fill="#0d1117">3</text>
+    <text x="64" y="361">Enter 应用并关面板；Esc 取消不写盘</text>
+  </g>
+  <text x="32" y="391" font-family="'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif" font-size="12" fill="#8b949e">示意图：按真实 ui/panel.ts 在示例配置下按一次 ↓ 渲染（终端宽度 58 列）。</text>
+</svg>

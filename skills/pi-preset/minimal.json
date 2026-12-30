@@ -1,0 +1,9 @@
+{
+  "presets": {
+    "minimal": {
+      "description": "8 工具严格白名单（已注册非隐藏且未被宿主禁用者），空技能目录、不追加提示",
+      "onlyTools": ["read", "bash", "edit", "write", "bg_run", "bg_status", "bg_kill", "recall"],
+      "skills": []
+    }
+  }
+}
