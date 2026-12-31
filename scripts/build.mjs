@@ -3,7 +3,7 @@
  * - 产品源码：固定白名单 5 个产品运行时 .ts 文件（取自当前检出工作树，保持相对目录结构）。
  * - 文档与技能：同样取自当前检出工作树白名单（README.md、README.en.md、README.ja.md、
  *   README.es.md、LICENSE、docs/contract.md、docs/develop.md、docs/images/preset.svg、
- *   docs/images/panel.svg、skills/pi-preset/SKILL.md、zero.json、minimal.json），
+ *   docs/images/panel.png、skills/pi-preset/SKILL.md、zero.json、minimal.json），
  *   不读取其他分支、历史提交或个人路径；
  *   来源在 MANIFEST.json 中分开标明。
  * - 固定 ustar 元数据（uid/gid/uname/gname 为空、mtime=0、固定权限与排序）+ gzip(mtime=0, level=9)，
@@ -33,7 +33,7 @@ const DOC_WHITELIST = [
   "README.es.md",
   "docs/contract.md",
   "docs/develop.md",
-  "docs/images/panel.svg",
+  "docs/images/panel.png",
   "docs/images/preset.svg",
 ];
 const SKILL_WHITELIST = [

@@ -12,7 +12,7 @@ A mode can select tools, filter the skills shown to the model, and append a prom
 
 ## First try: a “code reading” mode
 
-1. Extract the release package `pi-preset.tar.gz` into `~/.pi/agent/extensions/pi-preset/`, and make sure `index.ts` is directly inside that directory (not inside an extra nested folder). If you installed the older `context-budget` extension, move it outside the `extensions` directory first so two `/preset` commands are not loaded at once. You can keep its old config file.
+1. Extract the release package `pi-preset.tar.gz` into `~/.pi/agent/extensions/pi-preset/`, and make sure `index.ts` is directly inside that directory (not inside an extra nested folder).
 2. Add a mode to `~/.pi/agent/pi-preset.json`. If the file already exists, merge only the `review` entry into your existing `presets` object—do not overwrite your other settings.
 
 ```json
@@ -30,7 +30,7 @@ A mode can select tools, filter the skills shown to the model, and append a prom
 
 3. In pi, type `/reload`, then `/preset`. Select `review` and press Enter. Type `/preset status` to check the current mode and number of active tools.
 
-![Work mode panel preview: arrow keys move the cursor, Enter applies, Esc cancels](docs/images/panel.svg)
+![Work mode panel screenshot](docs/images/panel.png)
 
 The interface and notifications are currently in Chinese: the panel title `工作模式` means “Work mode,” and `（当前）` in command output means “(current).” `● 当前` marks the active mode, and the arrow points to the mode you are about to select. Moving the cursor does not switch modes; press Esc to leave unchanged (`Ctrl+C` also cancels).
 
@@ -56,16 +56,16 @@ Switching modes never changes the shared configuration file. Use `/preset save �
 
 For JSONL-RPC integration, read `notifyType` and `message` from messages whose `type` is `extension_ui_request` and `method` is `notify`. A `success: true` response only means pi handled the command; you can still receive that response when a save fails, so check the notification level and text too.
 
-## Start from two templates
+## Built-in modes
 
-Only seeing `default` right after installation is normal. Two templates ship with the project; merge the `presets` entries you want from them into your config.
+You can select `zero` and `minimal` immediately after installation. New sessions start in `default` unless you configure `startup`.
 
 | Template | Best for |
 | --- | --- |
 | [zero](skills/pi-preset/zero.json) | Starting with an empty tool list and an empty skill catalog, useful when you only want to discuss content you paste in. |
-| [minimal](skills/pi-preset/minimal.json) | Keeping basic read/write, edit, and terminal tools. Background tasks and `recall` also become available when their extensions are installed. Its skill catalog is empty. |
+| [minimal](skills/pi-preset/minimal.json) | Keeps only four native pi tools: `read`, `bash`, `edit`, and `write`. No skills or MCP tools. |
 
-Neither template appends a prompt. To experience a template exactly as defined, run `/preset reset` first, then `/preset use zero` or `/preset use minimal` (this also clears any leftover temporary toggles).
+Neither built-in mode appends a prompt.
 
 Want pi to design one for you? Copy the entire [pi-preset skill directory](skills/pi-preset/) to `~/.pi/agent/skills/pi-preset/`, run `/reload` while on `default`, and then try saying:
 

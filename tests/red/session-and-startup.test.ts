@@ -30,7 +30,7 @@ describe("default 不干预与无全局 active / 项目级", () => {
     assert.ok(r.results.every((x) => !x || x.systemPrompt === undefined), "不得返回 systemPrompt 覆盖");
   });
 
-  it("即使 default 写在配置里也按不干预处理；全局 active 与旧 context-budget 不生效", async (t) => {
+  it("即使 default 写在配置里也按不干预处理；全局 active 与其他配置文件 不生效", async (t) => {
     const sb = setupSandbox(t, "no-global-active");
     writeJson(sb.configPath, {
       active: "alpha-p",

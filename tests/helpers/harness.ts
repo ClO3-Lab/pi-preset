@@ -123,7 +123,7 @@ export function setupSandbox(t: { after: (fn: () => void) => void }, prefix = "p
     agentDir,
     cwd,
     configPath: join(agentDir, "pi-preset.json"),
-    legacyConfigPath: join(agentDir, "context-budget.json"),
+    legacyConfigPath: join(agentDir, "foreign-config.json"),
   };
 }
 

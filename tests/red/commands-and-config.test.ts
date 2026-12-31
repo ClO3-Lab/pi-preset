@@ -25,6 +25,24 @@ function spyCustom(s: any): () => number {
 }
 
 describe("无头 /preset 子命令、反馈与旧具名别名", () => {
+  it("无配置可直接使用内置模式，同名配置优先，保存副本不写入其他内置项", async (t) => {
+    const sb = setupSandbox(t, "builtins");
+    const s = await createSessionInstance({ cwd: sb.cwd, mode: "rpc", hasUI: false });
+    await s.sessionStart("startup");
+    assert.match(lastNoticeText(await s.command("list")), /default（当前）, zero, minimal$/);
+    await s.command("use minimal");
+    assert.deepEqual(s.getActive(), ["read", "bash", "edit", "write"]);
+    assert.deepEqual((await s.beforeAgentStart()).options.skills, []);
+    await s.command("use zero");
+    assert.deepEqual(s.getActive(), []);
+    assert.equal(existsSync(sb.configPath), false);
+    writeJson(sb.configPath, { presets: { minimal: { onlyTools: ["read"] } } });
+    await s.command("use minimal");
+    assert.deepEqual(s.getActive(), ["read"]);
+    await s.command("save copy");
+    assert.deepEqual(Object.keys(JSON.parse(readFileSync(sb.configPath, "utf8")).presets).sort(), ["copy", "minimal"]);
+  });
+
   it("print 与 rpc 无头模式下 list/status/show/use/reset/enable/disable 全部可用且不开 TUI", async (t) => {
     for (const mode of ["print", "rpc"] as const) {
       await t.test(`mode=${mode}`, async (st) => {

@@ -100,8 +100,15 @@ export default function (pi: ExtensionAPI) {
   function readConfig(): PresetConfig {
     const loaded = loadPresetConfig(configFilePath());
     corrupt = loaded.corrupt;
-    cachedConfig = loaded.config;
-    return loaded.config;
+    cachedConfig = loaded.corrupt ? loaded.config : {
+      ...loaded.config,
+      presets: {
+        zero: { description: "不提供工具和技能目录", onlyTools: [], skills: [] },
+        minimal: { description: "仅保留 pi 原生的四个工具，不含技能和 MCP 工具", onlyTools: [...PI_DEFAULT_TOOL_NAMES], skills: [] },
+        ...loaded.config.presets,
+      },
+    };
+    return cachedConfig;
   }
 
   function availablePresetNames(config = cachedConfig): string[] {

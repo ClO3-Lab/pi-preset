@@ -58,6 +58,7 @@
 - `targetTools()`：`presetDef()` 为 `undefined`（`default`、损坏或缺失定义）时基准取 `baselineTools`；否则调 `selectTargetTools`（传入 `baselineTools: nativeBaselineTools`、当前 `pi.getActiveTools()` 与 `forbiddenTools` = 宿主 `settings.defaultTools` 中 `-name` 显式禁用集合 `hostExplicitlyDisabledTools()`）。随后叠加会话开关：先剔除 `sessionDisable`，再追加 `sessionEnable` 中已注册非 `hidden` 且不在 `hostDisabled` 中的名字（`add` 再过滤一次 `sessionDisable` 与去重）。
 - **工具优先级（从高到低）**：会话临时 `disable` > 会话临时 `enable`（高于预设 `exclude` 与白名单，但不越宿主 `-name` 禁用、缺失或 `hidden` 上限）> 预设 `exclude` > 预设 `onlyTools` 白名单（或缺省时的来源/原生默认基底）。
 - `applyTools()`：当目标集与 `pi.getActiveTools()` 成员集合相同（无视顺序）时**不调用** `setActiveTools`。
+- `readConfig()`：配置正常或不存在时，在内存提供 `zero` 和 `minimal`，同名磁盘定义优先，不写盘。坏配置仍回退 `default`。
 - `presetDef()`：`name === "default"` 或配置 `corrupt` 时恒返回 `undefined`，故 `presets.default` 字段不生效。
 
 ### 分支记录
@@ -105,5 +106,4 @@
 ## 7. 验证边界
 
 - 离线验收：`npm test`（等价 `npm run test:red`，跑 `tests/red`）。测试全部使用临时目录，不读写真实 `~/.pi`。
-- 实测范围：Windows 本机 pi 1.10.0 SDK 加载与测试（含无头 `print`/`rpc` 与面板组件按键测试）。**Alma ACP 真机链路未验证**；**ORCA 走 RPC 但未经端到端验证**，二者均不得宣称通过。
-- 验收口径：验收以通用无头接口（`/preset` 子命令与文本通知）为目标；ACP 是可选兼容项，不是发布门槛。真实 Alma ACP 客户端未测，ORCA 真实客户端（RPC 接入）未做端到端验证，均未计为通过。
+- 测试覆盖 Windows 上的 pi 1.10.0 SDK、无头命令、JSONL-RPC 和面板按键。第三方客户端未做端到端验证。

@@ -124,8 +124,8 @@ const extTool = (name: string, source: string, exposure = "direct") => ({
 function fixtureTools() {
   return [
     builtin("read"), builtin("bash"), builtin("edit"), builtin("write"), builtin("grep"), builtin("hidden_tool", "hidden"),
-    extTool("bg_run", "pi-background"), extTool("bg_status", "pi-background"), extTool("bg_kill", "pi-background"),
-    extTool("bg_extra_tool", "pi-background"), extTool("recall", "pi-blackhole"), extTool("alpha_run", "alpha"), extTool("beta_run", "beta"),
+    extTool("alpha_extra", "extra"), extTool("beta_extra", "extra"),
+    extTool("alpha_run", "alpha"), extTool("beta_run", "beta"),
     { name: "mystery_tool", parameters: objParams, exposure: "direct", sourceInfo: { path: "", source: "unknown" } },
     { name: "mcp__parallel__web_search", parameters: objParams, exposure: "direct", namespace: { name: "mcp__parallel", aliases: ["parallel"] }, sourceInfo: builtin("x").sourceInfo },
   ];
@@ -210,32 +210,36 @@ describe("onlyTools 专项：解析保存、通用白名单、清空与优先级
     assert.ok(r.results.every((x) => !x || x.systemPrompt === undefined));
   });
 
-  it("minimal 模板严格对照固定原始 8 工具名白名单，不含同来源额外项；缺失工具不复活", async (t) => {
-    const ORIGINAL_MINIMAL_TOOLS = ["read", "bash", "edit", "write", "bg_run", "bg_status", "bg_kill", "recall"];
-    const sb = makeSandbox(t, "minimal-fixed8");
+  it("minimal 模板和内置模式都只启用四个原生工具", async (t) => {
+    const MINIMAL_TOOLS = ["read", "bash", "edit", "write"];
+    const sb = makeSandbox(t, "minimal-native");
 
     const { parsePresetConfig } = await import(pathToFileURL(path.join(REPO_ROOT, "core/preset-core.ts")).href);
     const minRaw = fs.readFileSync(path.join(REPO_ROOT, "skills/pi-preset/minimal.json"), "utf8");
     const mParsed = parsePresetConfig(minRaw);
     assert.equal(mParsed.corrupt, false);
     assert.equal("startup" in mParsed.config, false);
-    assert.deepEqual(mParsed.config.presets.minimal.onlyTools, ORIGINAL_MINIMAL_TOOLS, "minimal 模板必须精确声明固定原始 8 个工具名");
+    assert.deepEqual(mParsed.config.presets.minimal.onlyTools, MINIMAL_TOOLS, "minimal 模板必须精确声明固定四个原生工具名");
 
-    for (const withRecall of [true, false]) {
-      const all = fixtureTools().filter((t) => withRecall || t.name !== "recall");
-      const expected = ORIGINAL_MINIMAL_TOOLS.filter((name) => all.some((tool) => tool.name === name && tool.exposure !== "hidden"));
-      writeJson(sb.configPath, { presets: mParsed.config.presets });
+    for (const useFile of [false, true]) {
+      const all = fixtureTools();
+      const expected = MINIMAL_TOOLS.filter((name) => all.some((tool) => tool.name === name && tool.exposure !== "hidden"));
+      if (useFile) writeJson(sb.configPath, { presets: mParsed.config.presets });
       const s = await createSdkSession({
         agentDir: sb.agentDir, cwd: sb.cwd, allTools: all,
         activeTools: ["read", "bash", "mystery_tool"],
       });
       await s.sessionStart("startup");
       await s.command("use minimal");
-      assert.deepEqual(s.getActive(), expected, `withRecall=${withRecall} minimal 激活集必须与固定原始 8 工具白名单严格一致: 实得 ${JSON.stringify(s.getActive())} 预期 ${JSON.stringify(expected)}`);
-      assert.ok(sameSet(s.getActive(), expected), `withRecall=${withRecall} minimal 激活集合一致`);
-      assert.ok(!s.getActive().includes("bg_extra_tool"), "不得带同来源额外工具");
+      assert.deepEqual(s.getActive(), expected, `useFile=${useFile} minimal 激活集必须与原生四工具一致: 实得 ${JSON.stringify(s.getActive())} 预期 ${JSON.stringify(expected)}`);
+      assert.ok(sameSet(s.getActive(), expected), `useFile=${useFile} minimal 激活集合一致`);
+      assert.ok(!s.getActive().includes("alpha_extra"), "不得带同来源额外工具");
       assert.ok(!s.getActive().includes("mystery_tool"), "不得保留未知激活工具");
-      if (!withRecall) assert.ok(!s.getActive().includes("recall"), "缺失工具不复活");
+      assert.ok(!s.getActive().includes("beta_extra"), "扩展工具不应启用");
+      assert.equal(fs.existsSync(sb.configPath), useFile, "内置模式不写盘");
+      await s.command("use zero");
+      assert.deepEqual(s.getActive(), []);
+      await s.command("use minimal");
       const r = await s.beforeAgentStart();
       assert.deepEqual(r.options.skills, []);
       assert.equal(r.options.appendSystemPrompt, "UPSTREAM_APPEND");

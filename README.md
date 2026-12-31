@@ -12,7 +12,7 @@
 
 ## 第一次用，试试「读代码」
 
-1. 把发布包 `pi-preset.tar.gz` 解压到 `~/.pi/agent/extensions/pi-preset/`，确认该目录下直接能看到 `index.ts`（不要再多套一层目录）。如果装过旧版 `context-budget`，先把旧扩展移到 `extensions` 目录外，避免两个 `/preset` 同时加载。旧配置可以留着。
+1. 把发布包 `pi-preset.tar.gz` 解压到 `~/.pi/agent/extensions/pi-preset/`，确认该目录下直接能看到 `index.ts`（不要再多套一层目录）。
 2. 在 `~/.pi/agent/pi-preset.json` 里加一个模式。如果文件已存在，只把 `review` 这一项合进原来的 `presets`，别覆盖其他设置。
 
 ```json
@@ -30,7 +30,7 @@
 
 3. 在 pi 里输入 `/reload`，再输入 `/preset`。选中 `review`，按 Enter。输入 `/preset status`，看看当前模式和工具数量。
 
-![工作模式面板示意：方向键移动光标，Enter 应用，Esc 取消](docs/images/panel.svg)
+![面板实拍](docs/images/panel.png)
 
 界面目前为中文（面板标题为「工作模式」，底部提示为「↑↓ 选择 Enter 应用 Esc 取消」）。`● 当前` 标出正在用的模式，箭头指向你准备选的模式。移动光标不会切换，按 Esc 就能原样退出。
 
@@ -56,16 +56,16 @@
 
 接入 JSONL-RPC 时，请读取 `type` 为 `extension_ui_request`、`method` 为 `notify` 的消息中的 `notifyType` 和 `message`。请求返回 `success: true` 只说明 pi 处理了命令，保存失败也可能收到这个响应。
 
-## 从两个模板开始
+## 内置模式
 
-刚装好只看到 `default`？这是正常的。下面两个模板随项目提供，按需把它们的 `presets` 条目加到配置里即可。
+安装后可直接选择 `zero` 和 `minimal`，不需要创建配置文件。新会话仍从 `default` 开始，除非另设 `startup`。
 
 | 模板 | 适合做什么 |
 | --- | --- |
 | [zero](skills/pi-preset/zero.json) | 从空工具列表和空技能目录开始，适合只讨论你贴进来的内容。 |
-| [minimal](skills/pi-preset/minimal.json) | 保留基础读写、编辑和终端工具。装有对应扩展时，也可用后台任务和 `recall`。 |
+| [minimal](skills/pi-preset/minimal.json) | 仅保留 pi 原生的四个工具：`read`、`bash`、`edit`、`write`。不提供技能和 MCP 工具。 |
 
-两个模板都不追加提示词。要准确体验模板本身，先 `/preset reset`，再 `/preset use zero` 或 `/preset use minimal`。
+两个内置模式都不追加提示词。
 
 想让 pi 帮你设计一个？把整个 [pi-preset 技能目录](skills/pi-preset/) 复制到 `~/.pi/agent/skills/pi-preset/`，在 `default` 下 `/reload`，然后试着说：
 

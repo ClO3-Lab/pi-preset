@@ -1,7 +1,7 @@
 {
   "presets": {
     "zero": {
-      "description": "严格空白名单：清空全部预设可控工具，空技能目录、不追加提示",
+      "description": "不提供工具和技能目录",
       "onlyTools": [],
       "skills": []
     }
